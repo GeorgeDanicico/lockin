@@ -285,7 +285,7 @@ with a non-zero exit code.
 | `lockin entry delete --id=<uuid>` | Deletes one entry; prints it. **Done.** |
 | `lockin note delete --id=<uuid>` | Deletes a note and its entries; prints them. **Done.** |
 | `lockin week [--week-start=YYYY-MM-DD]` | Everything the review needs in one call: `week_start`, `week_end`, active `areas` each with its `actual` **computed in SQL**, `days` (each with its note texts and entries), `unlogged_days`, and `recent_reviews` (the last 4 before this week). Default: the last completed Monday–Sunday week in `lockin.zone`; `--week-start` must be a Monday. **Done.** |
-| `lockin review save` | Reads from stdin `{ "week_start", "score", "area_scores": [{ "slug", "actual", "target", "score", "comment" }], "summary" }`. Checks: `week_start` is a Monday of a completed week; every active area scored exactly once; scores 0–10; `score` has at most one decimal and is within 0.1 of the weighted average of the area scores; `summary` 1–1,500 characters. Replaces an existing review of that week. Prints the saved review. **Done.** |
+| `lockin review save [--json='…']` | Reads from `--json` (what the unattended review uses: its permissions deny here-documents and pipes) or stdin `{ "week_start", "score", "area_scores": [{ "slug", "actual", "target", "score", "comment" }], "summary" }`. Checks: `week_start` is a Monday of a completed week; every active area scored exactly once; scores 0–10; `score` has at most one decimal and is within 0.1 of the weighted average of the area scores; `summary` 1–1,500 characters. Replaces an existing review of that week. Prints the saved review. **Done.** |
 | `lockin reviews [--last=N]` | The last N reviews (default 1, at most 52), newest first: `{ "week_start", "score", "grade", "area_scores", "summary" }`, with the grade worked out from the score. **Done.** |
 
 Example `log` input:
@@ -314,7 +314,7 @@ the result to print), `control` (logic and SQL, only when there is some: a one-q
 
 | Component | `boundary` | `control` | `entity` |
 | --- | --- | --- | --- |
-| `cli` | `Command`, `CommandLine` (dispatch, JSON on stdout, errors on stderr, exit codes), `Input` (reads JSON from stdin) | | |
+| `cli` | `Command`, `CommandLine` (dispatch, JSON on stdout, errors on stderr, exit codes), `Input` (reads JSON from `--json='…'`, else from stdin) | | |
 | `ping` | `Ping` | | |
 | `areas` | `AreasShow`, `AreasSave`, `AreasRemove`, `AreasActivate` | `AreaRepository` (`JdbcClient`) | `Area` (checks its own rules), `InactiveArea`, `Unit` |
 | `log` | `Log`, `Day`, `EntryDelete`, `NoteDelete` | `LogRepository` (log rules, SQL) | `LogRequest`, `Note`, `Entry` |
