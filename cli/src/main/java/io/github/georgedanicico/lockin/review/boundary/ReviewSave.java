@@ -12,8 +12,8 @@ import org.springframework.stereotype.Component;
 import tools.jackson.core.type.TypeReference;
 
 /**
- * {@code lockin review save}: reads a review of a completed week from stdin, validates it and saves
- * it, replacing the week's earlier review. Prints the saved review.
+ * {@code lockin review save [--json='…']}: reads a review of a completed week from {@code --json}
+ * or stdin, validates it and saves it, replacing the week's earlier review. Prints the saved review.
  */
 @Component
 @RegisterReflectionForBinding({ Review.class, AreaScore.class })
@@ -35,7 +35,7 @@ class ReviewSave implements Command {
 
 	@Override
 	public Review run(ApplicationArguments args) {
-		return reviews.save(input.read(new TypeReference<Review>() {
+		return reviews.save(input.read(args, new TypeReference<Review>() {
 		}));
 	}
 

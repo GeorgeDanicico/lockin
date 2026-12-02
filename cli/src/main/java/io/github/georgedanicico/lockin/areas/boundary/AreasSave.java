@@ -36,7 +36,7 @@ class AreasSave implements Command {
 
 	@Override
 	public List<Area> run(ApplicationArguments args) {
-		var saved = input.read(new TypeReference<List<Area>>() {
+		var saved = input.read(args, new TypeReference<List<Area>>() {
 		});
 		areas.save(saved);
 		return saved;

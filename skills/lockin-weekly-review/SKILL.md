@@ -51,11 +51,10 @@ exits with 2 (invalid input) or 1 (failure). Never write SQL: `lockin` is the on
 
 4. **Write the summary** (below).
 
-5. **Save:**
+5. **Save**, passing the JSON as one single-quoted `--json='…'` argument:
 
    ```bash
-   lockin review save <<'JSON'
-   {
+   lockin review save --json='{
      "week_start": "2026-11-09",
      "score": 8.1,
      "area_scores": [
@@ -64,9 +63,14 @@ exits with 2 (invalid input) or 1 (failure). Never write SQL: `lockin` is the on
        { "slug": "spanish",      "actual": 4,   "target": 7,   "score": 5.5, "comment": "Lessons on 4 of 7 days; none after Thursday." }
      ],
      "summary": "Week of 9 to 15 November: 8.1, a B. …"
-   }
-   JSON
+   }'
    ```
+
+   - Use exactly this form: one `lockin review save --json='…'` command, nothing before or after
+     it. The unattended run allows only plain `lockin` commands, so a here-document (`<<'JSON'`),
+     a pipe or `echo` is denied and the review is not saved.
+   - The JSON sits inside single quotes, so it must not contain a `'`. Write "did not", not
+     "didn't", and name things without apostrophes ("the books of Ana", not "Ana's books").
 
    - Here reading and Spanish weigh 1 and relationship 2: (7.0 + 2 × 10 + 5.5) / 4 = 8.125, so 8.1.
    - `week_start` is the week's Monday, as `lockin week` gave it.

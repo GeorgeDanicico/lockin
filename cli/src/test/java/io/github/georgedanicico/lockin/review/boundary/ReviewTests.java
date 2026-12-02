@@ -90,6 +90,22 @@ class ReviewTests {
 	}
 
 	@Test
+	void saveReadsTheReviewFromTheJsonOptionInsteadOfStdin() {
+		System.setIn(new ByteArrayInputStream("not json".getBytes(StandardCharsets.UTF_8)));
+
+		var saved = save.run(args("--json=" + review(monday, "8.0", READING, SPANISH)));
+
+		assertThat(saved.weekStart()).isEqualTo(monday);
+		assertThat(reviews.run(args())).containsExactly(saved);
+	}
+
+	@Test
+	void saveRejectsAnEmptyJsonOption() {
+		assertThatThrownBy(() -> save.run(args("--json="))).isInstanceOf(IllegalArgumentException.class)
+			.hasMessageContaining("--json needs a value");
+	}
+
+	@Test
 	void saveReplacesTheWeeksReview() {
 		save(review(monday, "8.0", READING, SPANISH));
 		jdbc.sql("update lockin.reviews set created_at = created_at - interval '1 day', updated_at = updated_at - interval '1 day'")

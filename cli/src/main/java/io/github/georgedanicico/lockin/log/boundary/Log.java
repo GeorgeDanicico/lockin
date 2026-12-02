@@ -36,7 +36,7 @@ class Log implements Command {
 
 	@Override
 	public Note run(ApplicationArguments args) {
-		var request = input.read(new TypeReference<LogRequest>() {
+		var request = input.read(args, new TypeReference<LogRequest>() {
 		});
 		return log.save(request, args.containsOption("force"));
 	}
