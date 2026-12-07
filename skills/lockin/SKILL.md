@@ -9,14 +9,18 @@ description: Logs my Lock In day and manages my Lock In goals (areas) through th
 JSON on stdout. On an error it prints `{"error": "…", "details": …}` on stderr and exits with 2
 (bad call or invalid input: fix it and try again) or 1 (failure: show me the error and stop).
 
-Commands that take JSON read it from stdin. Pass it with a quoted here-document so nothing in it is
-expanded:
+Commands that take JSON (`log`, `areas save`) read it from stdin. Pass it with a quoted
+here-document so nothing in it is expanded:
 
 ```bash
 lockin log <<'JSON'
 { … }
 JSON
 ```
+
+They also take it as one option, `lockin log --json='{ … }'`, with every apostrophe inside the JSON
+written as `\u0027` so the single quotes stay unbroken. A command refuses any option it doesn't
+take (`unknown_option`, exit 2) and lists the ones it does.
 
 Never write SQL and never edit the database another way: `lockin` is the only way in.
 

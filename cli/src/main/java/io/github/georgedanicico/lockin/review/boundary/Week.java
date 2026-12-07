@@ -4,6 +4,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalAdjusters;
+import java.util.Set;
 import io.github.georgedanicico.lockin.cli.boundary.Command;
 import io.github.georgedanicico.lockin.cli.control.LockinProperties;
 import io.github.georgedanicico.lockin.review.control.WeekRepository;
@@ -39,6 +40,11 @@ class Week implements Command {
 	@Override
 	public String name() {
 		return "week";
+	}
+
+	@Override
+	public Set<String> options() {
+		return Set.of("week-start");
 	}
 
 	@Override

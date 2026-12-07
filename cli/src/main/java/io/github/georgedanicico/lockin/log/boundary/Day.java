@@ -3,6 +3,7 @@ package io.github.georgedanicico.lockin.log.boundary;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Set;
 
 import io.github.georgedanicico.lockin.cli.boundary.Command;
 import io.github.georgedanicico.lockin.cli.control.LockinProperties;
@@ -31,6 +32,11 @@ class Day implements Command {
 	@Override
 	public String name() {
 		return "day";
+	}
+
+	@Override
+	public Set<String> options() {
+		return Set.of("day");
 	}
 
 	@Override

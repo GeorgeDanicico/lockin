@@ -71,6 +71,13 @@ class AreasTests {
 	}
 
 	@Test
+	void saveReadsTheAreasFromTheJsonOption() {
+		save.run(args("--json=[" + READING + "]"));
+
+		assertThat(active()).extracting(Area::slug).containsExactly("reading");
+	}
+
+	@Test
 	void saveUpdatesOneAreaAndLeavesTheOthersAlone() {
 		save("[" + READING + "," + SPANISH + "]");
 

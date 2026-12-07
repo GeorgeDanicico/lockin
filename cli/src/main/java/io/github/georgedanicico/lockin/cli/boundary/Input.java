@@ -10,9 +10,13 @@ import tools.jackson.databind.json.JsonMapper;
  * {@code lockin areas save --json='[…]'} or {@code echo '[…]' | lockin areas save}.
  * The option is for callers that may run only one plain {@code lockin} command, such as the
  * unattended weekly review, whose permissions deny here-documents and pipes.
+ * A command that reads input lists {@link #OPTION} in its {@link Command#options()}.
  */
 @Component
 public class Input {
+
+	/** The option that carries the JSON input: {@code --json='…'}. */
+	public static final String OPTION = "json";
 
 	private final JsonMapper json;
 
@@ -21,9 +25,9 @@ public class Input {
 	}
 
 	public <T> T read(ApplicationArguments args, TypeReference<T> type) {
-		var option = Command.option(args, "json");
-		if (option.isPresent()) {
-			return json.readValue(option.get(), type);
+		var given = Command.option(args, OPTION);
+		if (given.isPresent()) {
+			return json.readValue(given.get(), type);
 		}
 		var console = System.console();
 		if (console != null && console.isTerminal()) {

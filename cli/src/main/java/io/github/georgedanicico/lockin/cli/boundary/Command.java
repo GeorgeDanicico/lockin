@@ -1,6 +1,7 @@
 package io.github.georgedanicico.lockin.cli.boundary;
 
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.boot.ApplicationArguments;
 
@@ -11,6 +12,14 @@ import org.springframework.boot.ApplicationArguments;
 public interface Command {
 
 	String name();
+
+	/**
+	 * The options and flags this command takes, without {@code --}. The command line refuses any
+	 * other, so a mistyped or made-up option is an error instead of being ignored.
+	 */
+	default Set<String> options() {
+		return Set.of();
+	}
 
 	Object run(ApplicationArguments args);
 

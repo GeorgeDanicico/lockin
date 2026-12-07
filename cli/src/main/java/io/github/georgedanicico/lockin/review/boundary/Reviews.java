@@ -1,6 +1,7 @@
 package io.github.georgedanicico.lockin.review.boundary;
 
 import java.util.List;
+import java.util.Set;
 
 import io.github.georgedanicico.lockin.cli.boundary.Command;
 import io.github.georgedanicico.lockin.review.control.ReviewRepository;
@@ -25,6 +26,11 @@ class Reviews implements Command {
 	@Override
 	public String name() {
 		return "reviews";
+	}
+
+	@Override
+	public Set<String> options() {
+		return Set.of("last");
 	}
 
 	@Override

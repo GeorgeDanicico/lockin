@@ -1,6 +1,7 @@
 package io.github.georgedanicico.lockin.areas.boundary;
 
 import java.util.List;
+import java.util.Set;
 
 import io.github.georgedanicico.lockin.areas.control.AreaRepository;
 import io.github.georgedanicico.lockin.areas.entity.Area;
@@ -28,6 +29,11 @@ class AreasShow implements Command {
 	@Override
 	public String name() {
 		return "areas show";
+	}
+
+	@Override
+	public Set<String> options() {
+		return Set.of("inactive");
 	}
 
 	@Override

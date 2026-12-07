@@ -1,5 +1,6 @@
 package io.github.georgedanicico.lockin.log.boundary;
 
+import java.util.Set;
 import java.util.UUID;
 
 import io.github.georgedanicico.lockin.cli.boundary.Command;
@@ -25,6 +26,11 @@ class NoteDelete implements Command {
 	@Override
 	public String name() {
 		return "note delete";
+	}
+
+	@Override
+	public Set<String> options() {
+		return Set.of("id");
 	}
 
 	@Override

@@ -91,11 +91,13 @@ class ReviewTests {
 
 	@Test
 	void saveReadsTheReviewFromTheJsonOptionInsteadOfStdin() {
-		System.setIn(new ByteArrayInputStream("not json".getBytes(StandardCharsets.UTF_8)));
+		System.setIn(new ByteArrayInputStream(review(monday, "7.0", READING, SPANISH).getBytes(StandardCharsets.UTF_8)));
 
-		var saved = save.run(args("--json=" + review(monday, "8.0", READING, SPANISH)));
+		var saved = save.run(args("--json=" + review(monday, "8.0", READING, SPANISH)
+			.replace("a B.", "a B, you\\u0027re = on track.")));
 
-		assertThat(saved.weekStart()).isEqualTo(monday);
+		assertThat(saved.score()).isEqualByComparingTo("8");
+		assertThat(saved.summary()).endsWith("a B, you're = on track.");
 		assertThat(reviews.run(args())).containsExactly(saved);
 	}
 

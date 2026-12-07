@@ -1,5 +1,6 @@
 package io.github.georgedanicico.lockin.cli.boundary;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -18,6 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Runs the command named by the first one or two arguments ({@code ping}, {@code areas show}), with
  * the arguments after its name ({@code entry delete --id=<uuid>}).
+ * An option the command doesn't take is refused before it runs.
  * The result goes to stdout as JSON; an error goes to stderr as {@code {"error":…,"details":…}}
  * with exit code 2 (bad call or invalid input) or 1 (failure).
  */
@@ -64,8 +66,15 @@ class CommandLine implements ApplicationRunner, ExitCodeGenerator {
 
 	/** Runs the command with the arguments after its name, so its options and other arguments are its own. */
 	private void execute(Command command, List<String> args) {
+		var arguments = new DefaultApplicationArguments(args.toArray(String[]::new));
+		var unknown = arguments.getOptionNames().stream().filter(name -> !command.options().contains(name)).toList();
+		if (!unknown.isEmpty()) {
+			fail(2, "unknown_option", Map.of("command", command.name(), "unknown", dashed(unknown), "options",
+					dashed(command.options())));
+			return;
+		}
 		try {
-			var result = command.run(new DefaultApplicationArguments(args.toArray(String[]::new)));
+			var result = command.run(arguments);
 			System.out.println(json.writeValueAsString(result));
 		}
 		catch (IllegalArgumentException | JacksonException e) {
@@ -83,6 +92,10 @@ class CommandLine implements ApplicationRunner, ExitCodeGenerator {
 
 	private List<String> commandNames() {
 		return commands.keySet().stream().sorted().toList();
+	}
+
+	private static List<String> dashed(Collection<String> options) {
+		return options.stream().map(name -> "--" + name).sorted().toList();
 	}
 
 	private static String message(Exception e) {

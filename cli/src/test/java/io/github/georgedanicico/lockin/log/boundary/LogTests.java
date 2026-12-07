@@ -99,6 +99,25 @@ class LogTests {
 	}
 
 	@Test
+	void logReadsTheNoteFromTheJsonOption() {
+		var input = """
+				{ "day": "%s", "note": "I didn\\u0027t read", "entries": [{ "area": "spanish", "description": "Duolingo" }] }"""
+			.formatted(today);
+
+		var saved = log.run(args("--json=" + input, "--force"));
+
+		assertThat(saved.text()).isEqualTo("I didn't read");
+		assertThat(saved.entries()).extracting(Entry::area).containsExactly("spanish");
+		assertThat(day.run(args())).containsExactly(saved);
+	}
+
+	@Test
+	void anEmptyJsonOptionIsAnError() {
+		assertThatThrownBy(() -> log.run(args("--json="))).hasMessage("--json needs a value: --json=…");
+		assertThatThrownBy(() -> log.run(args("--json"))).hasMessage("--json needs a value: --json=…");
+	}
+
+	@Test
 	void logSavesANoteWithNothingMapped() {
 		var saved = log(today, "Rest day", "");
 

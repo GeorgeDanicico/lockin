@@ -1,5 +1,7 @@
 package io.github.georgedanicico.lockin.review.boundary;
 
+import java.util.Set;
+
 import io.github.georgedanicico.lockin.cli.boundary.Command;
 import io.github.georgedanicico.lockin.cli.boundary.Input;
 import io.github.georgedanicico.lockin.review.control.ReviewRepository;
@@ -31,6 +33,11 @@ class ReviewSave implements Command {
 	@Override
 	public String name() {
 		return "review save";
+	}
+
+	@Override
+	public Set<String> options() {
+		return Set.of(Input.OPTION);
 	}
 
 	@Override

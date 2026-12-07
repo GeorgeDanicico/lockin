@@ -59,6 +59,41 @@ class CommandLineTests {
 		assertThat(commandLine.getExitCode()).isEqualTo(2);
 	}
 
+	@Test
+	void anOptionTheCommandDoesntTakeExitsWith2BeforeItRuns(CapturedOutput output) {
+		run("areas", "remove", "reading", "--yes", "--all");
+		assertThat(output.getOut()).isEmpty();
+		assertThat(output.getErr()).contains("\"error\":\"unknown_option\"")
+			.contains("\"command\":\"areas remove\"")
+			.contains("\"unknown\":[\"--all\",\"--yes\"]")
+			.contains("\"options\":[]")
+			.doesNotContain("invalid_input");
+		assertThat(commandLine.getExitCode()).isEqualTo(2);
+	}
+
+	@Test
+	void anUnknownOptionListsTheOptionsTheCommandTakes(CapturedOutput output) {
+		run("log", "--input={}");
+		assertThat(output.getErr()).contains("\"error\":\"unknown_option\"")
+			.contains("\"unknown\":[\"--input\"]")
+			.contains("\"options\":[\"--force\",\"--json\"]");
+		assertThat(commandLine.getExitCode()).isEqualTo(2);
+	}
+
+	@Test
+	void theOptionsACommandTakesReachIt(CapturedOutput output) {
+		run("areas", "show", "--inactive");
+		assertThat(output.getErr()).isEmpty();
+		assertThat(commandLine.getExitCode()).isZero();
+	}
+
+	@Test
+	void jsonInputCanBeGivenAsAnOption(CapturedOutput output) {
+		run("areas", "save", "--json=[]");
+		assertThat(output.getErr()).contains("\"error\":\"invalid_input\"").contains("at least one area is required");
+		assertThat(commandLine.getExitCode()).isEqualTo(2);
+	}
+
 	private void run(String... args) {
 		commandLine.run(new DefaultApplicationArguments(args));
 	}
